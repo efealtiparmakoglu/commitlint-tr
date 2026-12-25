@@ -26,7 +26,12 @@ def lint(msg):
     return issues
 
 def main():
-    msg = sys.stdin.read() if not sys.stdin.isatty() else " ".join(sys.argv[1:])
+    if len(sys.argv) > 1:
+        msg = " ".join(sys.argv[1:])
+    elif sys.stdin is not None and not sys.stdin.isatty():
+        msg = sys.stdin.read()
+    else:
+        msg = ""
     if not msg.strip():
         print("commitlint-tr: no message", file=sys.stderr)
         return 2
